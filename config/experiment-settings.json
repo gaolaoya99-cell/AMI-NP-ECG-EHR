@@ -1,0 +1,777 @@
+{
+  "version": "R6.2",
+  "source_locked_ebm": {
+    "outer_fold_seed": 42,
+    "inner_splits": 3,
+    "inner_seed_rule": "4200 + outer_fold",
+    "inner_model_seed": 42,
+    "final_equal_weight_seeds": [
+      42,
+      2024,
+      2025,
+      7,
+      99
+    ],
+    "common_model": {
+      "interactions": 3,
+      "max_bins": 128,
+      "max_interaction_bins": 64,
+      "learning_rate": 0.01,
+      "max_leaves": 2,
+      "min_samples_leaf": 5,
+      "validation_size": 0.2,
+      "outer_bags": 14,
+      "inner_bags": 2,
+      "early_stopping_rounds": 200,
+      "early_stopping_tolerance": 1e-05,
+      "smoothing_rounds": 200,
+      "interaction_smoothing_rounds": 100,
+      "max_rounds": 20000,
+      "greedy_ratio": 5,
+      "cyclic_progress": false,
+      "reg_alpha": 0.001,
+      "reg_lambda": 0.01,
+      "max_delta_step": 0.5,
+      "missing": "gain"
+    },
+    "common_pipeline": {
+      "preprocessing_mode": "native_missing",
+      "clip_quantiles": null,
+      "class_weight": "none",
+      "feature_policy": "full19",
+      "feature_schema": "expanded22"
+    },
+    "candidates": [
+      {
+        "id": "main_64",
+        "model": {
+          "interactions": 0,
+          "max_bins": 64,
+          "learning_rate": 0.02,
+          "min_samples_leaf": 10
+        }
+      },
+      {
+        "id": "main_128",
+        "model": {
+          "interactions": 0,
+          "max_bins": 128
+        }
+      },
+      {
+        "id": "main_256",
+        "model": {
+          "interactions": 0,
+          "max_bins": 256,
+          "learning_rate": 0.01
+        }
+      },
+      {
+        "id": "main_512",
+        "model": {
+          "interactions": 0,
+          "max_bins": 512,
+          "learning_rate": 0.005,
+          "max_leaves": 3,
+          "max_rounds": 30000
+        }
+      },
+      {
+        "id": "main_flexible_128",
+        "model": {
+          "interactions": 0,
+          "max_bins": 128,
+          "max_leaves": 3,
+          "min_samples_leaf": 5
+        }
+      },
+      {
+        "id": "main_regularized_128",
+        "model": {
+          "interactions": 0,
+          "max_bins": 128,
+          "min_samples_leaf": 10,
+          "reg_alpha": 0.01,
+          "reg_lambda": 0.05
+        }
+      },
+      {
+        "id": "int3_64",
+        "model": {
+          "interactions": 3,
+          "max_bins": 64,
+          "max_interaction_bins": 64
+        }
+      },
+      {
+        "id": "int3_128",
+        "model": {
+          "interactions": 3,
+          "max_bins": 128,
+          "max_interaction_bins": 64
+        }
+      },
+      {
+        "id": "int3_256",
+        "model": {
+          "interactions": 3,
+          "max_bins": 256,
+          "max_interaction_bins": 128,
+          "learning_rate": 0.005
+        }
+      },
+      {
+        "id": "int3_highbag",
+        "model": {
+          "interactions": 3,
+          "max_bins": 128,
+          "max_interaction_bins": 128,
+          "outer_bags": 25,
+          "inner_bags": 5,
+          "max_rounds": 25000
+        }
+      },
+      {
+        "id": "int5_64",
+        "model": {
+          "interactions": 5,
+          "max_bins": 64,
+          "max_interaction_bins": 64
+        }
+      },
+      {
+        "id": "int5_128",
+        "model": {
+          "interactions": 5,
+          "max_bins": 128,
+          "max_interaction_bins": 64
+        }
+      },
+      {
+        "id": "int5_flexible",
+        "model": {
+          "interactions": 5,
+          "max_bins": 128,
+          "max_interaction_bins": 128,
+          "max_leaves": 3,
+          "min_samples_leaf": 10
+        }
+      },
+      {
+        "id": "int10_64_regularized",
+        "model": {
+          "interactions": 10,
+          "max_bins": 64,
+          "max_interaction_bins": 64,
+          "min_samples_leaf": 10,
+          "reg_alpha": 0.01,
+          "reg_lambda": 0.05
+        }
+      },
+      {
+        "id": "int10_128",
+        "model": {
+          "interactions": 10,
+          "max_bins": 128,
+          "max_interaction_bins": 64,
+          "learning_rate": 0.015
+        }
+      },
+      {
+        "id": "int15_64_strongreg",
+        "model": {
+          "interactions": 15,
+          "max_bins": 64,
+          "max_interaction_bins": 64,
+          "min_samples_leaf": 10,
+          "reg_alpha": 0.05,
+          "reg_lambda": 0.1
+        }
+      },
+      {
+        "id": "int3_source_median",
+        "pipeline": {
+          "preprocessing_mode": "source_median"
+        }
+      },
+      {
+        "id": "int5_source_median",
+        "model": {
+          "interactions": 5
+        },
+        "pipeline": {
+          "preprocessing_mode": "source_median"
+        }
+      },
+      {
+        "id": "int3_clip005",
+        "pipeline": {
+          "clip_quantiles": [
+            0.005,
+            0.995
+          ]
+        }
+      },
+      {
+        "id": "int5_clip01",
+        "model": {
+          "interactions": 5
+        },
+        "pipeline": {
+          "clip_quantiles": [
+            0.01,
+            0.99
+          ]
+        }
+      },
+      {
+        "id": "int3_balanced_weight",
+        "pipeline": {
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "id": "int5_balanced_weight",
+        "model": {
+          "interactions": 5
+        },
+        "pipeline": {
+          "class_weight": "balanced"
+        }
+      },
+      {
+        "id": "int3_drop_exam_hr",
+        "pipeline": {
+          "feature_policy": "drop_exam_hr"
+        }
+      },
+      {
+        "id": "int3_drop_pulse",
+        "pipeline": {
+          "feature_policy": "drop_pulse"
+        }
+      },
+      {
+        "id": "int3_ecg_hr_only",
+        "pipeline": {
+          "feature_policy": "ecg_hr_only"
+        }
+      },
+      {
+        "id": "int5_drop_exam_hr",
+        "model": {
+          "interactions": 5
+        },
+        "pipeline": {
+          "feature_policy": "drop_exam_hr"
+        }
+      },
+      {
+        "id": "int3_top15",
+        "pipeline": {
+          "feature_policy": "univariate_top15"
+        }
+      },
+      {
+        "id": "int5_top12",
+        "model": {
+          "interactions": 5
+        },
+        "pipeline": {
+          "feature_policy": "univariate_top12"
+        }
+      }
+    ],
+    "candidate_selection": {
+      "primary": "mean_inner_fold_AUROC",
+      "auroc_tolerance": 0.002,
+      "brier_tolerance": 0.005,
+      "tie_break": [
+        "ECE_asc",
+        "AUROC_SD_asc",
+        "interactions_asc",
+        "retained_features_desc",
+        "max_leaves_asc",
+        "candidate_id_asc"
+      ]
+    },
+    "recipes": [
+      {
+        "id": "single_best",
+        "components": 1,
+        "aggregation": "probability"
+      },
+      {
+        "id": "top2_probability",
+        "components": 2,
+        "aggregation": "probability"
+      },
+      {
+        "id": "top3_probability",
+        "components": 3,
+        "aggregation": "probability"
+      },
+      {
+        "id": "top2_logit",
+        "components": 2,
+        "aggregation": "logit"
+      },
+      {
+        "id": "top3_logit",
+        "components": 3,
+        "aggregation": "logit"
+      }
+    ],
+    "recipe_selection": {
+      "primary": "mean_inner_fold_AUROC",
+      "auroc_tolerance": 0.001,
+      "tie_break": [
+        "pooled_Brier_asc",
+        "components_asc",
+        "probability_before_logit",
+        "recipe_id_asc"
+      ]
+    },
+    "outer_folds": 5,
+    "selected": [
+      {
+        "outer_fold": 1,
+        "recipe_id": "top3_logit",
+        "aggregation": "logit",
+        "component_candidate_ids": [
+          "int3_highbag",
+          "int3_64",
+          "int5_top12"
+        ]
+      },
+      {
+        "outer_fold": 2,
+        "recipe_id": "single_best",
+        "aggregation": "probability",
+        "component_candidate_ids": [
+          "int5_clip01"
+        ]
+      },
+      {
+        "outer_fold": 3,
+        "recipe_id": "top3_logit",
+        "aggregation": "logit",
+        "component_candidate_ids": [
+          "int5_64",
+          "int3_ecg_hr_only",
+          "int10_128"
+        ]
+      },
+      {
+        "outer_fold": 4,
+        "recipe_id": "top3_logit",
+        "aggregation": "logit",
+        "component_candidate_ids": [
+          "main_128",
+          "main_256",
+          "int15_64_strongreg"
+        ]
+      },
+      {
+        "outer_fold": 5,
+        "recipe_id": "top3_probability",
+        "aggregation": "probability",
+        "component_candidate_ids": [
+          "int3_drop_exam_hr",
+          "main_128",
+          "int5_drop_exam_hr"
+        ]
+      }
+    ],
+    "runtime": {
+      "interpret": "0.7.8",
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "python": "3.12.13",
+      "scikit_learn": "1.9.0"
+    }
+  },
+  "fixed_ebm": {
+    "parameters": {
+      "interactions": 3,
+      "max_bins": 64,
+      "max_interaction_bins": 16,
+      "outer_bags": 8,
+      "learning_rate": 0.03,
+      "max_rounds": 3000,
+      "early_stopping_rounds": 100,
+      "n_jobs": 4
+    },
+    "dependencies": {
+      "numpy": "2.4.4",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "interpret-core": "0.7.4"
+    },
+    "table_III_fold_seeds": [
+      20260919,
+      20260920,
+      20260921,
+      20260922,
+      20260923
+    ],
+    "nlp_seed_each_fold": 20260918,
+    "table_III_latency_scope": "one applicable fold per call"
+  },
+  "paired_ecg": {
+    "python": "3.11.9",
+    "dependencies": {
+      "torch": "2.11.0",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "interpret-core": "0.7.4",
+      "xgboost": "3.2.0",
+      "neurokit2": "0.2.13",
+      "psutil": "7.2.2"
+    },
+    "cnn_seeds": [
+      20261124,
+      20261125,
+      20261126
+    ],
+    "paired_patient_bootstrap": 2000,
+    "bootstrap_seed": 20261207,
+    "holm_families": [
+      {
+        "family": "07B",
+        "model": "B2",
+        "reference": "B1"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B3"
+      },
+      {
+        "family": "07B",
+        "model": "B3",
+        "reference": "B0"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B0"
+      },
+      {
+        "family": "07C",
+        "model": "C5",
+        "reference": "B1"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C3"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C5"
+      },
+      {
+        "family": "axis_sensitivity",
+        "model": "B3_circular",
+        "reference": "B3"
+      },
+      {
+        "family": "axis_sensitivity",
+        "model": "B4_circular",
+        "reference": "B4"
+      },
+      {
+        "family": "07D",
+        "model": "D3",
+        "reference": "B3"
+      },
+      {
+        "family": "07D",
+        "model": "D3",
+        "reference": "B4"
+      },
+      {
+        "family": "07D",
+        "model": "D4",
+        "reference": "B3"
+      },
+      {
+        "family": "07D",
+        "model": "D6",
+        "reference": "B3"
+      },
+      {
+        "family": "07D",
+        "model": "D7",
+        "reference": "B4"
+      },
+      {
+        "family": "07D",
+        "model": "D8",
+        "reference": "D3"
+      },
+      {
+        "family": "missingness_control",
+        "model": "D3_shared",
+        "reference": "D1_shared"
+      },
+      {
+        "family": "missingness_control",
+        "model": "D3_shared",
+        "reference": "D2_shared"
+      },
+      {
+        "family": "missingness_control",
+        "model": "D4_missing_control",
+        "reference": "D1_missing_control"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_amplitude"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_spectral"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_depolarization"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_st"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_repolarization"
+      },
+      {
+        "family": "exploratory_ablation",
+        "model": "D6",
+        "reference": "D6_without_beat_variation"
+      },
+      {
+        "family": "07B",
+        "model": "B2",
+        "reference": "B1"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B3"
+      },
+      {
+        "family": "07B",
+        "model": "B3",
+        "reference": "B0"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B0"
+      },
+      {
+        "family": "07C",
+        "model": "C5",
+        "reference": "B1"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C3"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C5"
+      },
+      {
+        "family": "07B",
+        "model": "B2",
+        "reference": "B1"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B3"
+      },
+      {
+        "family": "07B",
+        "model": "B3",
+        "reference": "B0"
+      },
+      {
+        "family": "07B",
+        "model": "B4",
+        "reference": "B0"
+      },
+      {
+        "family": "07C",
+        "model": "C5",
+        "reference": "B1"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C3"
+      },
+      {
+        "family": "07C",
+        "model": "C6",
+        "reference": "C5"
+      },
+      {
+        "family": "07E",
+        "model": "E_B",
+        "reference": "E_A"
+      },
+      {
+        "family": "07E",
+        "model": "E_A",
+        "reference": "E_C9"
+      },
+      {
+        "family": "07E",
+        "model": "E_B",
+        "reference": "E_C9"
+      },
+      {
+        "family": "07E",
+        "model": "E_A",
+        "reference": "E_A_ecg"
+      },
+      {
+        "family": "07E",
+        "model": "E_B",
+        "reference": "E_B_ecg"
+      },
+      {
+        "family": "07F",
+        "model": "Waveform_ECG13_Clinical9",
+        "reference": "Clinical9"
+      }
+    ],
+    "warmup_per_round": 100,
+    "single_case_rounds": 3,
+    "single_case_runs_per_round": 1000,
+    "cpu_threads": 1
+  },
+  "shared_preprocessing": {
+    "python": "3.12.14",
+    "dependencies": {
+      "numpy": "2.4.4",
+      "pandas": "2.3.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "interpret-core": "0.7.4",
+      "joblib": "1.5.3",
+      "threadpoolctl": "3.6.0",
+      "psutil": "7.2.2",
+      "matplotlib": "3.10.9"
+    },
+    "protocol": {
+      "seed": 20261125,
+      "warmup": 100,
+      "rounds": 3,
+      "single_iterations_per_round": 1000,
+      "batch_iterations_per_round": 16,
+      "batch_warmup_per_round": 4,
+      "sample_pool_single": 128,
+      "sample_pool_batch": 4,
+      "batch_sizes": [
+        1,
+        32,
+        128
+      ],
+      "paired_bootstrap_valid_draws": 2000,
+      "memory_sampling_target_hz": 1000,
+      "ebm_lr_probability_tolerance": 1e-10,
+      "neural_probability_tolerance": 2e-05,
+      "neural_validation_auc_tolerance": 1e-06,
+      "thread_limit": 1,
+      "timing": {
+        "internal": "Starts at structured numeric report values; no device acquisition or upstream feature extraction.",
+        "wave_pipeline": "Starts at available ECG files and structured values; warm OS file cache, includes reread, signal preprocessing and summary extraction if required.",
+        "oof": "Match each record to its frozen outer-fold recipe. Benchmark all five complete fold recipes separately as OOF diagnostic and all five jointly as deployment where historically defined."
+      }
+    },
+    "timing_start": "structured input ready"
+  },
+  "label_budget": {
+    "seed": 20260919,
+    "draws_per_partial_budget": 100,
+    "historical": [
+      0,
+      50,
+      100,
+      200,
+      2095
+    ],
+    "post": [
+      0,
+      50,
+      100,
+      114
+    ],
+    "repeat_rule": "seed plus zero-based repeat; nested prefixes; shared across models",
+    "probability_clip": 1e-06,
+    "T2": {
+      "C": 1000000.0,
+      "max_iter": 1000
+    },
+    "fallback_rule": "single-class draw, nonpositive slope, or invalid or nonconverged fit; keep T0"
+  },
+  "mimic": {
+    "hospital_release": "MIMIC-IV v3.1",
+    "ecg_release": "MIMIC-IV-ECG v1.0",
+    "nt_probnp_itemid": 50963,
+    "target_development": {
+      "records": 2482,
+      "patients": 2095
+    },
+    "evaluation": {
+      "records": 698,
+      "patients": 656
+    },
+    "historical_label": {
+      "age_field": "anchor_age",
+      "age_reference": "anchor_year",
+      "age_strata_years": [
+        "<55",
+        "55–75 inclusive",
+        ">75"
+      ],
+      "nt_probnp_cutoffs_pg_ml": [
+        450,
+        900,
+        1800
+      ],
+      "positive_comparison": ">=",
+      "age_rule_reference": "2021 ESC heart failure guidelines",
+      "development_positives_records": 2029,
+      "evaluation_positives_records": 579,
+      "sensitivity_fixed_cutoffs_pg_ml": [
+        900,
+        450,
+        1800,
+        1050
+      ]
+    }
+  },
+  "review_budget_fig_5f": {
+    "seed": 20260911,
+    "draws": 2000,
+    "patients": 656,
+    "reviewed": 328,
+    "high_np": 540,
+    "ECG13_comparison": "post hoc"
+  }
+}
