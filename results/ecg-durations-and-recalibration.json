@@ -1,0 +1,117 @@
+{
+  "durations": {
+    "P-wave duration, ms": [
+      {
+        "n": 1136,
+        "q1": 89.0,
+        "median": 98.0,
+        "q3": 108.0,
+        "missing": 192,
+        "missing_pct": 16.901408450704224
+      },
+      {
+        "n": 2482,
+        "q1": 72.0,
+        "median": 104.0,
+        "q3": 118.0,
+        "missing": 519,
+        "missing_pct": 20.910556003223206
+      },
+      {
+        "n": 698,
+        "q1": 50.0,
+        "median": 104.0,
+        "q3": 118.0,
+        "missing": 132,
+        "missing_pct": 18.911174785100286
+      }
+    ],
+    "T-wave duration, ms": [
+      {
+        "n": 1136,
+        "q1": 168.0,
+        "median": 196.0,
+        "q3": 218.0,
+        "missing": 355,
+        "missing_pct": 31.25
+      },
+      {
+        "n": 2482,
+        "q1": 113.0,
+        "median": 131.0,
+        "q3": 148.5,
+        "missing": 22,
+        "missing_pct": 0.8863819500402901
+      },
+      {
+        "n": 698,
+        "q1": 112.0,
+        "median": 128.5,
+        "q3": 146.0,
+        "missing": 5,
+        "missing_pct": 0.7163323782234957
+      }
+    ]
+  },
+  "budget": {
+    "seed": 20260919,
+    "audited_draw_results": 2012,
+    "scikit-learn_replay": "1.8.0",
+    "triggers": {
+      "historical/50/base/T2": {
+        "draws": 100,
+        "fallback": 15,
+        "single_class": 0,
+        "nonpositive_slope": 15,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      },
+      "historical/50/ecg/T2": {
+        "draws": 100,
+        "fallback": 4,
+        "single_class": 0,
+        "nonpositive_slope": 4,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      },
+      "historical/100/base/T2": {
+        "draws": 100,
+        "fallback": 5,
+        "single_class": 0,
+        "nonpositive_slope": 5,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      },
+      "historical/200/base/T2": {
+        "draws": 100,
+        "fallback": 2,
+        "single_class": 0,
+        "nonpositive_slope": 2,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      },
+      "pending_post/50/base/T2": {
+        "draws": 100,
+        "fallback": 6,
+        "single_class": 0,
+        "nonpositive_slope": 6,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      },
+      "pending_post/50/ecg/T2": {
+        "draws": 100,
+        "fallback": 3,
+        "single_class": 0,
+        "nonpositive_slope": 3,
+        "numerical_fit_failure": 0,
+        "unreproduced": 0
+      }
+    },
+    "historical_50_combined22_T2_Brier": {
+      "mean": 0.1413361479433177,
+      "median": 0.1388913763299588,
+      "p025": 0.13409623126575407,
+      "p975": 0.16201200350464756
+    }
+  }
+}

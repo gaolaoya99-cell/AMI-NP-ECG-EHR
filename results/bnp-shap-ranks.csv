@@ -1,0 +1,10 @@
+model_or_consensus,BNP_rank_in_original_heatmap,mean_model_rank_for_consensus
+xgboost,6.0,
+lightgbm,6.0,
+catboost,5.0,
+rf,6.0,
+lr,23.0,
+svm,48.0,
+mlp,41.0,
+four_tree_consensus,5.0,5.75
+seven_model_consensus,7.0,19.285714285714285
