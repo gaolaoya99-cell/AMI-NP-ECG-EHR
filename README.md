@@ -29,7 +29,7 @@ The primary external analysis concerns historical maximum NT-proBNP. A separate 
 
 The public supplement omits individual case profiles and measurements from Sections S3 and S15.4. The tables report group statistics. The repository provides aggregate results and configuration settings only.
 
-Access to [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/) and [MIMIC-IV-ECG v1.0](https://physionet.org/content/mimic-iv-ecg/1.0/) is governed by PhysioNet. Access to internal hospital records is subject to institutional and ethics requirements. This repository contains no patient-level datasets, raw ECG files, trained weights or executable training and inference code.
+Access to [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/), [MIMIC-IV-ECG v1.0](https://physionet.org/content/mimic-iv-ecg/1.0/), and [MIMIC-IV-ED v2.2](https://physionet.org/content/mimic-iv-ed/2.2/) is governed by PhysioNet. The external symptom analysis used emergency department encounters and triage chief complaints from MIMIC-IV-ED. Access to internal hospital records is subject to institutional and ethics requirements. This repository contains no patient-level datasets, raw ECG files, trained weights or executable training and inference code.
 
 ## File integrity
 
