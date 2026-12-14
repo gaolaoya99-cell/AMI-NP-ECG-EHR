@@ -732,6 +732,8 @@
   "mimic": {
     "hospital_release": "MIMIC-IV v3.1",
     "ecg_release": "MIMIC-IV-ECG v1.0",
+    "ed_release": "MIMIC-IV-ED v2.2",
+    "ed_symptom_tables": ["edstays", "triage"],
     "nt_probnp_itemid": 50963,
     "target_development": {
       "records": 2482,
@@ -764,6 +766,21 @@
         1800,
         1050
       ]
+    }
+  },
+  "sensitivity_resampling": {
+    "S2B": {
+      "patient_clustered_resamples": 2000
+    },
+    "S2C_and_S5_2": {
+      "resamples": 5000,
+      "seed": 20260810,
+      "external": "clustered by patient",
+      "internal": "stratified by BNP status"
+    },
+    "S2C_adjusted_interval": {
+      "external_auroc_contrasts": 17,
+      "method": "maximum absolute standardized bootstrap deviation"
     }
   },
   "review_budget_fig_5f": {
